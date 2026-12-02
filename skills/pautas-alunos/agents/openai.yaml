@@ -1,0 +1,3 @@
+interface:
+  display_name: "Pautas e alunos"
+  short_description: "Exporta inscritos e preenche notas no netPA"

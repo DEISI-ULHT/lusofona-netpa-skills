@@ -1,4 +1,4 @@
-# Estilo dos sumários — <Nome da UC> <ano letivo>
+# Estilo dos sumários - <Nome da UC> <ano letivo>
 
 Copie para a pasta da cadeira como `sumarios/estilo.md` e preencha.
 O Claude lê este ficheiro antes de escrever os sumários.

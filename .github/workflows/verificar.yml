@@ -1,0 +1,18 @@
+name: verificar
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Cópias de partilhado/ sincronizadas
+        run: python3 partilhado/sincronizar.py --verificar
+      - name: Scripts compilam
+        run: python3 -m py_compile partilhado/*.py skills/*/scripts/*.py
