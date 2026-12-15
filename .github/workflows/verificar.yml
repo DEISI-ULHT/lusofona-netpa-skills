@@ -9,23 +9,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # a verificação da versão compara com commits anteriores
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Cópias de partilhado/ sincronizadas
         run: python3 partilhado/sincronizar.py --verificar
       - name: Scripts compilam
         run: python3 -m py_compile partilhado/*.py skills/*/scripts/*.py
-      - name: Cada skill tem README.md e está na lista do README
+      - name: Skills (cabeçalho do SKILL.md, README.md, lista no README)
         run: |
-          falhou=0
-          for skill in skills/*/SKILL.md; do
-            pasta=$(dirname "$skill")
-            if [ ! -f "$pasta/README.md" ]; then
-              echo "::error::$pasta não tem README.md"; falhou=1
-            fi
-            if ! grep -qF "]($pasta/README.md)" README.md; then
-              echo "::error::$pasta não está na lista de skills do README.md"; falhou=1
-            fi
-          done
-          exit $falhou
+          npm install --no-save --no-package-lock yaml@2
+          node partilhado/verificar_skills.mjs
+      - name: Versão do plugin subiu
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            echo "Sem commit anterior para comparar."
+            exit 0
+          fi
+          python3 partilhado/verificar_versao.py "$BASE"

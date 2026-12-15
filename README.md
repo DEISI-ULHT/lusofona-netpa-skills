@@ -184,34 +184,7 @@ a página de cada uma.
 
 ## Desenvolvimento
 
-O código de ligação ao netPA é comum a todas as skills. A fonte está em
-[`partilhado/netpa.py`](partilhado/netpa.py); cada skill tem uma cópia em
-`scripts/netpa.py`, porque os instaladores só copiam a pasta da skill. Depois de
-mudar `partilhado/netpa.py`, corra:
-
-```bash
-python3 partilhado/sincronizar.py
-```
-
-O CI falha se as cópias estiverem desatualizadas.
-
-Para publicar uma versão nova, suba o `version` em
-[`.claude-plugin/plugin.json`](.claude-plugin/plugin.json): os comandos de
-`plugin update` só veem uma atualização quando a versão muda.
-
-### Acrescentar uma skill
-
-1. Crie `skills/<nome>/` com:
-   - `SKILL.md`: as instruções para o agente (em inglês), com `name` e
-     `description` no cabeçalho;
-   - `README.md`: a página para quem usa (o que faz, como pedir, configuração
-     própria, ficheiros, limitações);
-   - `agents/openai.yaml`: nome e descrição curta para o Codex.
-2. Corra `python3 partilhado/sincronizar.py` para copiar o código comum.
-3. Acrescente uma linha à lista de [Skills](#skills), com link para o `README.md`
-   da skill.
-
-O CI falha se uma skill não tiver `README.md` ou não estiver na lista.
+Ver [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Licença
 
