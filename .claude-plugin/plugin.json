@@ -1,5 +1,5 @@
 {
-  "name": "netpa-sumarios",
+  "name": "lusofona-netpa-skills",
   "version": "0.5.0",
   "description": "Prepara e lança os sumários semanais, exporta os alunos inscritos e preenche as notas nas pautas do netPA (Universidade Lusófona).",
   "author": {
@@ -15,6 +15,6 @@
     "aulas"
   ],
   "license": "MIT",
-  "repository": "https://github.com/parroz/netpa-sumarios",
-  "homepage": "https://github.com/parroz/netpa-sumarios"
+  "repository": "https://github.com/ULHT-DEISI/lusofona-netpa-skills",
+  "homepage": "https://github.com/ULHT-DEISI/lusofona-netpa-skills"
 }

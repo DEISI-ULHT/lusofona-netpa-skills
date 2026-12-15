@@ -16,3 +16,16 @@ jobs:
         run: python3 partilhado/sincronizar.py --verificar
       - name: Scripts compilam
         run: python3 -m py_compile partilhado/*.py skills/*/scripts/*.py
+      - name: Cada skill tem README.md e está na lista do README
+        run: |
+          falhou=0
+          for skill in skills/*/SKILL.md; do
+            pasta=$(dirname "$skill")
+            if [ ! -f "$pasta/README.md" ]; then
+              echo "::error::$pasta não tem README.md"; falhou=1
+            fi
+            if ! grep -qF "]($pasta/README.md)" README.md; then
+              echo "::error::$pasta não está na lista de skills do README.md"; falhou=1
+            fi
+          done
+          exit $falhou

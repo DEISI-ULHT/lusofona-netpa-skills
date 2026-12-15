@@ -1,12 +1,12 @@
 {
-  "name": "netpa-sumarios",
+  "name": "lusofona-netpa-skills",
   "owner": {
     "name": "Pedro Serra"
   },
   "description": "Skills para o netPA (Universidade Lusófona): sumários, alunos inscritos e notas.",
   "plugins": [
     {
-      "name": "netpa-sumarios",
+      "name": "lusofona-netpa-skills",
       "source": "./",
       "description": "Sumários, alunos inscritos e notas no netPA (Universidade Lusófona)."
     }
