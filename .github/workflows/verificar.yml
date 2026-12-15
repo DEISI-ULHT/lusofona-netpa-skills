@@ -1,0 +1,37 @@
+name: verificar
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # a verificação da versão compara com commits anteriores
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Cópias de partilhado/ sincronizadas
+        run: python3 partilhado/sincronizar.py --verificar
+      - name: Scripts compilam
+        run: python3 -m py_compile partilhado/*.py skills/*/scripts/*.py
+      - name: Skills (cabeçalho do SKILL.md, README.md, lista no README)
+        run: |
+          npm install --no-save --no-package-lock yaml@2
+          node partilhado/verificar_skills.mjs
+      - name: Versão do plugin subiu
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            echo "Sem commit anterior para comparar."
+            exit 0
+          fi
+          python3 partilhado/verificar_versao.py "$BASE"

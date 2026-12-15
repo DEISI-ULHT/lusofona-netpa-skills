@@ -8,9 +8,15 @@ user = "pXXXX"
 # Ano letivo no formato do netPA: 2026/27 -> "202627"
 ano_letivo = "202627"
 
-# Opcional: limitar às aulas de uma UC (código ou nome, como aparece no netPA,
-# por exemplo "Sistemas Digitais (7)" -> uc = 7). Sem isto, lista todas as suas UCs.
+# A UC desta pasta: o código, o número entre parênteses no netPA
+# (por exemplo "Sistemas Digitais (7)" -> uc = 7). Várias UCs: uc = [7, 8].
+# Sumários: opcional, sem isto lista as aulas de todas as suas UCs.
+# Pautas: obrigatório (aqui ou com --uc).
 # uc = 0
+
+# Opcional, só para as pautas: o semestre da UC ("S1" ou "S2").
+# Sem isto, procura nos dois.
+# semestre = "S1"
 
 # Password: no Mac, NÃO a escreva aqui. Guarde-a uma vez no Keychain:
 #   security add-generic-password -s netpa -a pXXXX -w

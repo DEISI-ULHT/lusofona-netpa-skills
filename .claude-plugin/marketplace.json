@@ -1,14 +1,14 @@
 {
-  "name": "netpa-sumarios",
+  "name": "lusofona-netpa-skills",
   "owner": {
     "name": "Pedro Serra"
   },
-  "description": "Skill que prepara e lança os sumários semanais no netPA (Universidade Lusófona).",
+  "description": "Skills para o netPA (Universidade Lusófona): sumários, alunos inscritos e notas.",
   "plugins": [
     {
-      "name": "netpa-sumarios",
+      "name": "lusofona-netpa-skills",
       "source": "./",
-      "description": "Prepara e lança os sumários semanais no netPA (Universidade Lusófona)."
+      "description": "Sumários, alunos inscritos e notas no netPA (Universidade Lusófona)."
     }
   ]
 }
