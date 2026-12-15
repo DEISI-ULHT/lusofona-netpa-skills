@@ -7,7 +7,7 @@ Uso:
     python3 sumarios.py lancar semana.toml [--simular | --confirmar]
 
 Configuração em netpa.toml (user, password, ano_letivo, uc opcional),
-procurado na pasta atual e acima; ver assets/netpa.exemplo.toml.
+procurado na pasta atual e acima.
 A ligação ao netPA está em netpa.py (cópia de partilhado/netpa.py).
 
 Só usa a biblioteca standard do Python (3.11+).

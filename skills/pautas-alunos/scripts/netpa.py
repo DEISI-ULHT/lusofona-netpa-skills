@@ -114,8 +114,7 @@ def encontrar_config():
 def carregar_config():
     ficheiro = encontrar_config()
     if ficheiro is None:
-        sys.exit("Falta netpa.toml (com user e ano_letivo) na pasta da cadeira. "
-                 "Veja assets/netpa.exemplo.toml na skill.")
+        sys.exit("Falta netpa.toml (com user e ano_letivo) na pasta da cadeira ou numa pasta acima.")
     with open(ficheiro, "rb") as f:
         cfg = tomllib.load(f)
     for campo in ("user", "ano_letivo"):

@@ -4,8 +4,8 @@ Pautas no netPA (Universidade Lusófona): alunos inscritos e preenchimento de no
 
 Uso:
     python3 pautas.py listar    --epoca FF
-    python3 pautas.py inscritos --epoca FF [--csv ficheiro.csv]
-    python3 pautas.py notas notas.csv --epoca FF [--simular | --confirmar]
+    python3 pautas.py inscritos --epoca FF --saida inscritos.json
+    python3 pautas.py notas notas.json --epoca FF [--simular | --confirmar]
 
 Opções comuns: --uc 7337[,7556] e --semestre S1|S2 (por omissão, 'uc' e
 'semestre' do netpa.toml; sem semestre, procura nos dois) e --turmas (padrão
@@ -13,8 +13,25 @@ das turmas, por omissão "T*": as pautas são das turmas teóricas).
 
 As notas ficam só preenchidas: o professor confere e lança a pauta no netPA.
 
+Os ficheiros de entrada e saída são JSON, um contrato para o agente, não para
+o utilizador: o agente converte de e para o formato que o utilizador tiver ou
+quiser.
+
+inscritos (saída):
+    {"ano_letivo": "202627", "epoca": "FF",
+     "alunos": [{"numero": "22204080", "nome": "...", "turma": "T01",
+                 "curso": "...", "externo": false, "uc": "7337",
+                 "semestre": "S1", "pauta": "1-99 - Final Frequência"}, ...]}
+
+notas (entrada): uma lista, um objeto por aluno
+    [{"numero": "22204080", "nota": 14},
+     {"numero": "22402961", "nota": "reprovado"},
+     {"numero": "22501165", "nota": "sem elementos"}]
+    "numero" é texto ou inteiro; "nota" é um inteiro de 0 a 20, "reprovado"
+    (preenchido como 7) ou "sem elementos".
+
 Configuração em netpa.toml (user, password, ano_letivo, uc, semestre),
-procurado na pasta atual e acima; ver assets/netpa.exemplo.toml.
+procurado na pasta atual e acima.
 A ligação ao netPA está em netpa.py (cópia de partilhado/netpa.py).
 
 Só usa a biblioteca standard do Python (3.11+).
@@ -23,6 +40,7 @@ Só usa a biblioteca standard do Python (3.11+).
 import argparse
 import datetime as dt
 import fnmatch
+import json
 import sys
 import urllib.error
 import urllib.parse
@@ -165,49 +183,45 @@ def cmd_listar(args):
 
 def cmd_inscritos(args):
     cfg, _, pautas = carregar_pautas(args)
-    if args.csv:
-        destino = Path(args.csv)
-    else:
-        semestres = "-".join(sorted({p.semestre for p in pautas}))
-        ucs = "-".join(dict.fromkeys(p.uc for p in pautas))
-        destino = Path(f"alunosInscritos-{cfg['ano_letivo']}-{semestres}-{ucs}-{args.epoca}.csv")
-    linhas = [f"{a.numero};{a.nome};{p.turma}" for p in pautas for a in p.alunos]
-    destino.write_text("\n".join(linhas) + "\n", encoding="utf-8")
-    print(f"{len(linhas)} alunos inscritos exportados para {destino.resolve()}")
-    print("Formato: numero;nome;turma (sem cabeçalho).")
+    alunos = [{"numero": a.numero, "nome": a.nome, "turma": p.turma, "curso": a.curso,
+               "externo": a.externo, "uc": p.uc, "semestre": p.semestre, "pauta": p.epoca}
+              for p in pautas for a in p.alunos]
+    destino = Path(args.saida)
+    destino.write_text(json.dumps({"ano_letivo": cfg["ano_letivo"], "epoca": args.epoca, "alunos": alunos},
+                                  ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{len(alunos)} alunos inscritos exportados para {destino.resolve()}")
 
 
 def ler_notas(ficheiro):
-    """Lê 'numero;nota' por linha. Devolve {numero: nota}, com nota inteira 0-20 ou "sem elementos"."""
+    """Lê a lista JSON de {"numero", "nota"}. Devolve {numero: nota}, com nota inteira 0-20 ou "sem elementos"."""
+    try:
+        dados = json.loads(Path(ficheiro).read_text(encoding="utf-8-sig"))
+    except json.JSONDecodeError as e:
+        sys.exit(f"{ficheiro} não é JSON válido: {e}")
+    if not isinstance(dados, list):
+        sys.exit(f"{ficheiro}: esperava uma lista de objetos {{\"numero\": ..., \"nota\": ...}}.")
     notas, erros = {}, []
-    texto = Path(ficheiro).read_text(encoding="utf-8-sig")
-    for n, linha in enumerate(texto.splitlines(), 1):
-        if not linha.strip():
+    for i, item in enumerate(dados):
+        if not isinstance(item, dict) or "numero" not in item or "nota" not in item:
+            erros.append(f"item {i}: esperava {{\"numero\": ..., \"nota\": ...}}, veio {item!r}")
             continue
-        partes = [x.strip() for x in linha.split(";")]
-        numero = partes[0]
+        numero, valor = item["numero"], item["nota"]
+        numero = str(numero).strip() if isinstance(numero, (str, int)) and not isinstance(numero, bool) else ""
         if not numero.isdigit():
-            if n == 1:
-                continue  # cabeçalho
-            erros.append(f"linha {n}: número de aluno inválido ({numero!r})")
+            erros.append(f"item {i}: número de aluno inválido ({item['numero']!r})")
             continue
-        valor = partes[1] if len(partes) > 1 else ""
-        if not valor:
-            erros.append(f"linha {n}: aluno {numero} sem nota. Se não teve avaliação, tire-o do ficheiro "
-                         "(fica 'inscrito sem avaliação'); se quer mesmo 'sem elementos', escreva-o")
-            continue
-        if valor.lower() == "sem elementos":
+        if isinstance(valor, str) and valor.strip().lower() == "sem elementos":
             nota = "sem elementos"
-        elif valor.lower() == "reprovado":
+        elif isinstance(valor, str) and valor.strip().lower() == "reprovado":
             nota = NOTA_REPROVADO
-        elif valor.isdigit() and 0 <= int(valor) <= 20:
-            nota = int(valor)
+        elif isinstance(valor, int) and not isinstance(valor, bool) and 0 <= valor <= 20:
+            nota = valor
         else:
-            erros.append(f"linha {n}: nota inválida para {numero} ({valor!r}); use 0 a 20, "
-                         "'reprovado' ou 'sem elementos'")
+            erros.append(f"item {i}: nota inválida para {numero} ({valor!r}); use um inteiro de 0 a 20, "
+                         "\"reprovado\" ou \"sem elementos\"")
             continue
         if numero in notas:
-            erros.append(f"linha {n}: aluno {numero} repetido")
+            erros.append(f"item {i}: aluno {numero} repetido")
             continue
         notas[numero] = nota
     if erros:
@@ -297,10 +311,10 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     l = sub.add_parser("listar", parents=[comum], help="lista as pautas e quantos alunos têm")
     l.set_defaults(func=cmd_listar)
-    i = sub.add_parser("inscritos", parents=[comum], help="exporta os alunos inscritos para CSV (numero;nome;turma)")
-    i.add_argument("--csv", help="ficheiro de destino (por omissão alunosInscritos-<ano>-<sem>-<uc>-<época>.csv)")
+    i = sub.add_parser("inscritos", parents=[comum], help="exporta os alunos inscritos para JSON")
+    i.add_argument("--saida", required=True, help="ficheiro JSON de destino")
     i.set_defaults(func=cmd_inscritos)
-    n = sub.add_parser("notas", parents=[comum], help="preenche as notas de um CSV (numero;nota)")
+    n = sub.add_parser("notas", parents=[comum], help="preenche as notas de um ficheiro JSON")
     n.add_argument("ficheiro")
     n.add_argument("--simular", action="store_true", help="mostra o que faria, sem enviar")
     n.add_argument("--confirmar", action="store_true", help="não pede confirmação (já foi dada noutro lado)")

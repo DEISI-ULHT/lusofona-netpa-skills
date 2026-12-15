@@ -2,7 +2,7 @@
 
 Um marketplace de skills para Claude Code, Cowork, Codex, GitHub Copilot e Gemini CLI
 que facilitam certas operações no netPA da Universidade Lusófona.
-Instala-se uma vez e ficam disponíveis todas as skills podendo ser facilmente atualizáveis (ver secção ???)
+Instala-se uma vez e ficam disponíveis todas as skills podendo ser facilmente atualizáveis.
 
 ## Skills
 
@@ -63,6 +63,17 @@ gemini skills install https://github.com/ULHT-DEISI/lusofona-netpa-skills.git --
 
 </details>
 
+<details>
+<summary><strong>Qualquer outro agente</strong> (Cursor, OpenCode, Windsurf, ...)</summary>
+
+```bash
+npx skills@latest add ULHT-DEISI/lusofona-netpa-skills -a <agente>
+```
+
+Sem `-a`, o instalador pergunta para que agentes instalar. Precisa de Node.js.
+
+</details>
+
 Precisa de Python 3.11 ou mais recente. Os scripts só usam a biblioteca standard.
 
 ## Atualizar
@@ -115,6 +126,17 @@ Volte a correr o `gemini skills install` de cada skill.
 
 </details>
 
+<details>
+<summary><strong>Qualquer outro agente</strong> (instalado com <code>npx skills</code>)</summary>
+
+```bash
+npx skills@latest update
+```
+
+Skills novas não vêm com o `update`: volte a correr o `npx skills@latest add`.
+
+</details>
+
 ## Configurar (uma vez)
 
 ### 1. `netpa.toml`
@@ -162,10 +184,10 @@ a página de cada uma.
 
 ## Desenvolvimento
 
-O código de ligação ao netPA e o modelo de `netpa.toml` são comuns a todas as
-skills. A fonte está em [`partilhado/`](partilhado/); cada skill tem uma cópia
-(`scripts/netpa.py`, `assets/netpa.exemplo.toml`), porque os instaladores só
-copiam a pasta da skill. Depois de mudar um ficheiro em `partilhado/`, corra:
+O código de ligação ao netPA é comum a todas as skills. A fonte está em
+[`partilhado/netpa.py`](partilhado/netpa.py); cada skill tem uma cópia em
+`scripts/netpa.py`, porque os instaladores só copiam a pasta da skill. Depois de
+mudar `partilhado/netpa.py`, corra:
 
 ```bash
 python3 partilhado/sincronizar.py

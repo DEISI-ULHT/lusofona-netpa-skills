@@ -9,7 +9,7 @@ Post the lesson summaries for this class to netPA, or show what's already there.
 
 If the user only wants to know what's posted or missing, do steps 1 and 2 and stop: see "Checking what's posted".
 
-Everything this skill needs ships in its own folder, the one that contains this `SKILL.md`: `scripts/sumarios.py`, `assets/` (templates for the user) and `references/` (your notes). Paths below are relative to that folder.
+Everything this skill needs ships in its own folder, the one that contains this `SKILL.md`: `scripts/sumarios.py` (with `scripts/netpa.py`, the netPA connection), `assets/` (templates for the user) and `references/` (your notes). Paths below are relative to that folder.
 
 Run the script from the project folder, so it finds the user's `netpa.toml` there, calling it by its absolute path: `python3 <skill folder>/scripts/sumarios.py`. Write the real path into each command; don't rely on a shell variable from an earlier command.
 
@@ -23,7 +23,15 @@ Run the script from the project folder, so it finds the user's `netpa.toml` ther
 
 ### 1. Check setup
 
-Look for `netpa.toml` in the project folder (or a parent). If it's missing, stop and explain the one-time setup: copy `assets/netpa.exemplo.toml` into the project folder as `netpa.toml` and fill in `user`, `ano_letivo` and, optionally, `uc` for this class. You may write these yourself if the user tells you their netPA user and the UC; never write the password. If the project is a git repo and `netpa.toml` isn't ignored, add it to `.gitignore`.
+Look for `netpa.toml` in the project folder (or a parent). If it's missing, ask the user for the values and write `netpa.toml` in the project folder (or in a parent folder shared by all the user's classes) with these fields:
+
+```toml
+user = "pXXXX"          # netPA user: the institutional e-mail without @ulusofona.pt
+ano_letivo = "202627"   # 2026/27 -> "202627"
+uc = 7337               # optional; without it, all the user's UCs are listed. the UC code, the number in parentheses in netPA; several: [7337, 7556]
+```
+
+Never write the password. If the project is a git repo and `netpa.toml` isn't ignored, add it to `.gitignore`.
 
 The password:
 - **On the user's Mac** (any local agent): leave `password` out of `netpa.toml`; the script reads it from the macOS Keychain (service `netpa`). If the Keychain has no entry, the script fails at login. Ask the user to run `security add-generic-password -s netpa -a <user> -w` in their own terminal.

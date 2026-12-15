@@ -6,12 +6,15 @@ Exporta os alunos inscritos e preenche as notas nas pautas do netPA.
 
 Na pasta de uma cadeira, peça por exemplo:
 
-- **"exporta os alunos inscritos de época normal"**: o agente grava um CSV
-  `numero;nome;turma` com os inscritos nas pautas das turmas teóricas.
-- **"lança estas notas de 2ª época"**: com um CSV `numero;nota` (nota de 0 a 20,
-  `reprovado` ou `sem elementos`), ou com as notas noutro formato, que o agente
-  converte. O agente mostra o que vai preencher, avisa de alunos com nota que não
-  estão inscritos e de inscritos sem nota, e **só preenche depois de dizer que sim**.
+- **"exporta os alunos inscritos de época normal para Excel"**: o agente grava os
+  inscritos nas pautas das turmas teóricas no formato que pedir (CSV, Excel,
+  Markdown...), com as colunas que quiser: número, nome, turma, curso.
+- **"lança estas notas de 2ª época"**: com as notas em qualquer formato (CSV,
+  folha de cálculo, exportação do Moodle, uma lista no chat). As notas são de 0
+  a 20, "reprovado" ou "sem elementos"; se tiverem décimas, o agente pergunta
+  como arredondar. O agente mostra o que vai preencher, avisa de alunos com nota
+  que não estão inscritos e de inscritos sem nota, e **só preenche depois de
+  dizer que sim**.
 
 As notas ficam **só preenchidas**: para ficarem lançadas, abra a pauta no netPA,
 confira e carregue em Lançar.
@@ -31,13 +34,11 @@ todas as skills:
 
 ```
 <pasta da cadeira>/
-├── netpa.toml                              # configuração pessoal (não partilhar, fora do git)
-├── alunosInscritos-202627-S1-7337-FF.csv   # inscritos exportados (dados pessoais)
-└── notas-FF.csv                            # notas a preencher: numero;nota (dados pessoais)
+└── netpa.toml    # configuração pessoal (não partilhar, fora do git)
 ```
 
-Os CSV têm dados pessoais: se a pasta estiver no git, deixe-os de fora
-(`.gitignore`).
+Os inscritos exportados e as notas ficam onde e no formato que escolher. Têm
+dados pessoais: se a pasta estiver no git, deixe-os de fora (`.gitignore`).
 
 ## Limitações
 

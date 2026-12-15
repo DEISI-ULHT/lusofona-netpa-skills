@@ -21,7 +21,6 @@ PARTILHADO = RAIZ / "partilhado"
 # ficheiro partilhado -> caminho dentro de cada skill
 FICHEIROS = {
     "netpa.py": "scripts/netpa.py",
-    "netpa.exemplo.toml": "assets/netpa.exemplo.toml",
 }
 
 
