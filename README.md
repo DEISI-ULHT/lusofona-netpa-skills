@@ -20,7 +20,7 @@ limitações.
 <summary><strong>Claude Code</strong></summary>
 
 ```bash
-claude plugin marketplace add ULHT-DEISI/lusofona-netpa-skills
+claude plugin marketplace add DEISI-ULHT/lusofona-netpa-skills
 claude plugin install lusofona-netpa-skills@lusofona-netpa-skills
 ```
 
@@ -30,7 +30,7 @@ claude plugin install lusofona-netpa-skills@lusofona-netpa-skills
 <summary><strong>Codex</strong></summary>
 
 ```bash
-codex plugin marketplace add ULHT-DEISI/lusofona-netpa-skills
+codex plugin marketplace add DEISI-ULHT/lusofona-netpa-skills
 codex plugin add lusofona-netpa-skills@lusofona-netpa-skills
 ```
 
@@ -40,14 +40,14 @@ codex plugin add lusofona-netpa-skills@lusofona-netpa-skills
 <summary><strong>GitHub Copilot</strong> (CLI)</summary>
 
 ```bash
-copilot plugin marketplace add ULHT-DEISI/lusofona-netpa-skills
+copilot plugin marketplace add DEISI-ULHT/lusofona-netpa-skills
 copilot plugin install lusofona-netpa-skills@lusofona-netpa-skills
 ```
 
 Ou só uma skill, só na pasta da cadeira:
 
 ```bash
-gh skill install ULHT-DEISI/lusofona-netpa-skills <skill>
+gh skill install DEISI-ULHT/lusofona-netpa-skills <skill>
 ```
 
 </details>
@@ -58,7 +58,7 @@ gh skill install ULHT-DEISI/lusofona-netpa-skills <skill>
 Uma skill de cada vez:
 
 ```bash
-gemini skills install https://github.com/ULHT-DEISI/lusofona-netpa-skills.git --path skills/<skill>
+gemini skills install https://github.com/DEISI-ULHT/lusofona-netpa-skills.git --path skills/<skill>
 ```
 
 </details>
@@ -67,7 +67,7 @@ gemini skills install https://github.com/ULHT-DEISI/lusofona-netpa-skills.git --
 <summary><strong>Qualquer outro agente</strong> (Cursor, OpenCode, Windsurf, ...)</summary>
 
 ```bash
-npx skills@latest add ULHT-DEISI/lusofona-netpa-skills -a <agente>
+npx skills@latest add DEISI-ULHT/lusofona-netpa-skills -a <agente>
 ```
 
 Sem `-a`, o instalador pergunta para que agentes instalar. Precisa de Node.js.

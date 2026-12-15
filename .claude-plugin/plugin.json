@@ -1,6 +1,6 @@
 {
   "name": "lusofona-netpa-skills",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Prepara e lança os sumários semanais, exporta os alunos inscritos e preenche as notas nas pautas do netPA (Universidade Lusófona).",
   "author": {
     "name": "Pedro Serra"
@@ -15,6 +15,6 @@
     "aulas"
   ],
   "license": "MIT",
-  "repository": "https://github.com/ULHT-DEISI/lusofona-netpa-skills",
-  "homepage": "https://github.com/ULHT-DEISI/lusofona-netpa-skills"
+  "repository": "https://github.com/DEISI-ULHT/lusofona-netpa-skills",
+  "homepage": "https://github.com/DEISI-ULHT/lusofona-netpa-skills"
 }
